@@ -1,0 +1,17 @@
+# Generated media, local render state and private continuation data
+/.lib/
+/_site/
+/.venv/
+/work/
+/output/*
+!/output/README.md
+/UHD/*
+!/UHD/README.md
+/.env*
+*.pyc
+*.dat
+*.zip
+*.mp4
+__pycache__/
+.DS_Store
+Thumbs.db

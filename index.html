@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="雨滴落进春田，稻米端上年夜饭桌。跟着一粒谷子走过二十四节气。三界短片《人间》，附逐镜图录与二十四张节气神卡《人间守岁录》。">
+<title>人间·二十四节气　RENJIAN / The Twenty-Four Solar Terms</title>
+<meta property="og:title" content="人间 · 二十四节气">
+<meta property="og:description" content="跟一粒谷子走过四季。90 秒短片，二十四位守岁神与三界连映。">
+<meta property="og:image" content="https://mangooding.github.io/RENJIAN/preview/16.webp">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#120f0b;--wood:#201910;--rice:#f6edda;--gold:#ecc382;--ash:#b9ad9b;--line:#efc98236;--song:STZhongsong,"Songti SC","Noto Serif CJK SC",SimSun,serif;--latin:"Times New Roman",Times,serif;font:14px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+body{margin:0;color:var(--rice);background:radial-gradient(ellipse 86% 62% at 35% 0,#382817 0,transparent 90%),var(--ink)}
+button,a{color:inherit;-webkit-tap-highlight-color:transparent}
+button{border:0;background:transparent;font:inherit;padding:0;cursor:pointer}
+a{text-decoration:none}
+:is(button,a):hover{color:var(--gold)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+h1,h2,h3,p,figure{margin:0;font-weight:400}
+svg{vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+[hidden]{display:none!important}
+.frame{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:clamp(22px,3vw,54px);align-items:center;width:min(93%,1660px);margin:auto}
+header{display:contents}
+.rail,.brand,.realms,.controls,.switch,.link,.group{display:flex;align-items:center}
+.rail{justify-content:space-between;gap:15px}
+.group{gap:18px}
+.link{gap:9px;justify-content:center}
+.link svg{width:18px;height:18px}
+.brand{gap:14px;min-height:80px}
+.seal{width:42px;color:var(--gold)}
+h1{font:25px/1.35 var(--song);letter-spacing:.14em;white-space:nowrap}
+.latin{font:12px/1.5 var(--latin);letter-spacing:.18em;color:var(--gold)}
+.brand .latin{border-left:1px solid var(--line);padding-left:18px;color:var(--ash);font-size:11px;white-space:nowrap}
+.realms{gap:20px;font:16px var(--song);letter-spacing:.12em;color:#d6c7af}
+.realms :is(a,span){position:relative;line-height:42px}
+.realms [aria-current]{color:var(--gold)}
+.realms [aria-current]::after{content:"";position:absolute;left:50%;bottom:0;width:5px;height:5px;background:#df7947;transform:translate(-65%,-50%) rotate(45deg)}
+.controls,.switch{gap:20px}
+.switch{gap:14px;font:13px/32px Arial,sans-serif;color:var(--ash)}
+.switch button{border-bottom:1px solid transparent}
+.switch button:is([aria-pressed="true"],:hover){border-color:var(--gold);color:var(--gold)}
+.controls .link{border-left:1px solid var(--line);padding-left:20px;letter-spacing:.08em}
+.cinema,#notice,.bar,#chapters,article,footer{grid-column:1/-1}
+.cinema{position:relative;isolation:isolate;overflow:hidden;background:#070604;box-shadow:0 18px 50px #0005}
+video{display:block;width:100%;aspect-ratio:16/9;max-height:max(310px,calc(100vh - 227px));max-height:max(310px,calc(100svh - 227px));object-fit:contain}
+.opening video{cursor:pointer;object-fit:cover;object-position:50% 50%}
+video:fullscreen{max-height:none;width:100%;height:100%;object-fit:contain}
+.opening::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #f4d5a41a;background:linear-gradient(0deg,#29150433,transparent 30%)}
+#start{display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(58px,6vw,86px);aspect-ratio:1;z-index:1;border:1px solid #fff2cea6;border-radius:50%;background:#20160966;color:#fff5de;backdrop-filter:blur(5px);outline:1px solid #fff2ce66;outline-offset:6px;transition:background .25s,outline-offset .25s}
+#start:is(:hover,:focus-visible){background:#281909bb;outline-color:var(--gold);outline-offset:9px}
+#start svg{width:31%;fill:currentColor;stroke:none;margin-left:5%}
+#notice{padding:12px 0;color:#ffbe96}
+.bar{min-height:55px;font-size:12px;color:var(--ash)}
+#now{gap:12px;color:var(--rice);font:16px var(--song);letter-spacing:.09em;min-width:0;line-height:2.3}
+#now:hover{color:var(--gold)}
+#now::before{content:"";width:6px;height:6px;border-radius:50%;background:#d36b43;box-shadow:0 0 10px #e5764e55}
+#name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#wardNow{flex:none;margin-right:auto;gap:7px;color:var(--gold);font:15px/2.4 var(--song);white-space:nowrap}
+#wardNow svg{width:16px;height:20px}
+#wardNow:is(:hover,:focus-visible),#wardScene:is(:hover,:focus-visible){color:var(--rice)}
+.rollBand{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(15px,3vw,60px);align-items:center;margin-top:26px;padding:0 clamp(22px,3vw,50px);border-block:1px solid var(--line);background:linear-gradient(110deg,#38291777,#1d1711 75%,#35251288)}
+.rollName{font:clamp(22px,2vw,31px)/1.55 var(--song);letter-spacing:.15em}
+.rollName small{display:block;color:var(--ash);font:13px/2.25 var(--song);letter-spacing:.13em}
+.rollOpen{display:flex;gap:14px;align-items:center;font:16px var(--song);letter-spacing:.09em;color:var(--gold)}
+.rollOpen svg{width:30px;height:18px;transition:transform .3s}
+.rollFaces{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.seasonPair{display:flex;position:relative;gap:1px;overflow:hidden;background:var(--ink)}
+.seasonPair img{display:block;min-width:0;width:50%;height:clamp(98px,9.2vw,152px);object-fit:cover;object-position:center 25%;opacity:.82;transition:opacity .3s,transform .4s}
+.seasonPair i{position:absolute;left:7px;bottom:7px;display:grid;place-items:center;width:23px;height:25px;background:#682815de;color:#fce6c5;border:1px solid #eeb774bf;font:15px var(--song)}
+.rollBand:is(:hover,:focus-visible) img{opacity:1;transform:scale(1.035)}
+.rollBand:is(:hover,:focus-visible) .rollOpen svg{transform:translateX(5px)}
+#wardScene{display:flex;align-items:center;color:var(--gold);font:16px/1.45 var(--song);gap:12px;border-block:1px solid var(--line);margin:0 0 14px;padding:7px 0}
+#wardScene img{height:41px;width:35px;object-fit:cover;object-position:center 22%}
+#wardScene small{font:13px/1.5 var(--song);color:var(--ash)}
+#wardScene .go{margin-left:auto;font-size:14px;white-space:nowrap}
+time,.index{font:12px/1.4 Arial,sans-serif;letter-spacing:.065em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#chapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+#chapters button{display:flex;align-items:center;gap:12px;border-top:1px solid #f6edda40;position:relative;text-align:left;padding:14px 0;color:var(--ash)}
+#chapters button:is(:hover,[aria-current]){color:var(--gold);border-color:var(--gold)}
+#chapters img{width:min(42%,100px);height:auto;aspect-ratio:16/9;object-fit:cover;opacity:.72;transition:opacity .25s}
+#chapters button:is(:hover,[aria-current]) img{opacity:1}
+#chapters span{display:grid;gap:5px}
+#chapters b{font:16px/1.3 var(--song);letter-spacing:.12em;white-space:nowrap}
+#chapters time{font-size:11px}
+article{width:100%;margin:56px auto 0;max-width:1180px;padding:28px 0 44px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.65fr;gap:44px}
+h2{font:24px/1.7 var(--song);letter-spacing:.1em}
+article .latin{display:block;margin-top:9px}
+#cycleStart{margin-top:20px;gap:11px;color:var(--gold);font:17px var(--song);letter-spacing:.11em;border-bottom:1px solid #ecc38266;padding:8px 0}
+#cycleStart:hover{color:var(--rice)}
+#cycleStart time{font-size:12px;color:var(--ash)}
+#cycle{width:min(96vw,1580px);background:#100e0a}
+#cycle video{aspect-ratio:16/9;background:#000;max-height:calc(94svh - 150px)}
+#cycle video:fullscreen{max-height:none}
+#cycle nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 3%;gap:3%}
+#cycle nav button{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 0;font:16px/1.5 var(--song);color:#c6bba8;border-top:2px solid transparent}
+#cycle nav button:is([aria-current],:hover){color:var(--gold);border-color:var(--gold)}
+#cycleError{padding:0 3% 15px;text-align:center;color:#ffbe96}
+#running{color:var(--ash)}
+@media(max-width:680px){
+ #cycle nav button{flex-direction:column;gap:3px;font-size:15px;padding:9px 0}
+ #cycle nav small{display:none}
+ #cycle nav time{font-size:11px}
+}
+.note{font:16px/2.14 var(--song);letter-spacing:.05em;color:#d1c5b2}
+.note p+p{margin-top:12px}
+footer{padding:24px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--ash)}
+footer .group{flex-wrap:wrap;gap:9px 24px}
+footer a::after{content:" ↗";font-size:10px;color:var(--gold)}
+dialog{padding:0;color:inherit;width:min(1460px,96vw);max-width:none;max-height:95vh;max-height:95svh;background:var(--wood);border:1px solid var(--line);overscroll-behavior:contain}
+dialog::backdrop{background:#080704ed}
+body:has(dialog[open]){overflow:hidden}
+.head{padding:14px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--wood);z-index:3}
+.head h2{font-size:20px}
+.icon{display:grid;place-items:center;width:38px;height:38px}
+.icon svg{width:22px;height:22px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) 320px}
+figure{padding:20px 24px;min-width:0}
+.image{display:block;background:#0d0b08;aspect-ratio:16/9;max-height:max(210px,calc(95vh - 361px));max-height:max(210px,calc(95svh - 361px));width:100%}
+#plate{display:block;width:100%;height:100%;object-fit:contain}
+figcaption{padding:13px 0 0}
+.caption{font:21px var(--song);letter-spacing:.1em}
+#desc{margin:7px 0 17px;min-height:1.8em;line-height:1.8;color:#d1c5b2}
+.jump{border:1px solid #ecc38288;padding:8px 15px;color:var(--gold)}
+.jump:hover{background:var(--gold);color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;overflow:auto;max-height:calc(95vh - 68px);max-height:calc(95svh - 68px);align-content:start;border-left:1px solid var(--line);padding:15px 14px;scrollbar-color:#705a3d transparent;scrollbar-width:thin}
+.grid button{padding:9px 5px;font:15px var(--song);letter-spacing:.06em;text-align:left;color:#d1c5b2;white-space:nowrap}
+.grid button:last-child{grid-column:1/-1}
+.index{display:inline-block;color:#b0a088;margin-right:11px;font-size:11px}
+.grid button:is([aria-current],:hover){color:var(--gold);background:#ecc38216}
+.grid h3{grid-column:1/-1;font-size:12px;letter-spacing:.18em;color:var(--gold);padding:10px 0 6px;margin-top:5px;border-top:1px solid var(--line)}
+.grid h3:first-child{border:0;margin:0;padding-top:2px}
+@media(max-width:1140px){
+ .keys{display:none}
+ .rollBand{gap:18px;padding-inline:20px}.rollOpen{font-size:14px;gap:7px}.rollName small{letter-spacing:.05em}
+ .seasonPair img{height:86px}
+ .brand .latin{display:none}.brand{min-height:72px}h1{font-size:23px}.seal{width:37px}
+ #chapters{gap:8px}#chapters button{gap:7px}#chapters b{font-size:15px}
+ .book{grid-template-columns:minmax(0,1fr) 242px}.grid{padding:14px 9px}.caption{font-size:18px}
+}
+@media(max-width:830px){
+ .seasonPair img{width:100%;height:106px}.seasonPair img+img{display:none}
+ #wardScene{font-size:15px;gap:9px}
+ .brand{min-height:65px;gap:9px}.seal{width:31px}h1{font-size:20px}.realms{gap:13px}
+ .controls{gap:15px}.controls .link{padding-left:14px}.keys{display:none}
+ #chapters{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+ article{grid-template-columns:1fr;gap:16px;margin-top:30px;padding-bottom:28px}
+ footer.rail{flex-direction:column;align-items:flex-start}
+ .book{display:block}.grid{border-top:1px solid var(--line);border-left:0;grid-template-columns:repeat(3,minmax(0,1fr));max-height:none;padding:16px}
+ .image{max-height:none}figure{padding:16px}.head{padding:8px 16px}
+}
+@media(max-width:680px){
+ .frame{grid-template-columns:minmax(0,1fr) auto;column-gap:9px}
+ .realms{justify-self:end;font-size:15px}.controls{grid-area:4/2;justify-self:end;font-size:13px}
+ .cinema{grid-row:2;margin:0 -3.75%}#notice{grid-row:3}.bar{grid-area:4/1}
+ .bar .group,.wardFull,#wardScene small{display:none}.bar{gap:12px;min-width:0}#now{font-size:15px;letter-spacing:.02em;gap:7px}
+ #wardNow{font-size:14px;gap:4px;min-height:42px}#wardNow svg{width:14px}
+ #chapters{grid-row:5}
+ .rollBand{grid-template-columns:1fr auto;gap:12px;margin-top:16px;padding:13px 0 0}
+ .rollName{margin-left:12px;font-size:19px;letter-spacing:.09em}.rollName small{font-size:12px;line-height:1.65}
+ .rollOpen{margin-right:12px;font-size:14px;letter-spacing:.02em}.rollOpen svg{width:22px}
+ .rollFaces{grid-area:2/1/3/-1}.seasonPair img{height:clamp(90px,27vw,142px)}
+ .seasonPair i{bottom:5px;left:5px;width:20px;height:22px;font-size:13px}
+ #chapters b{font-size:15px}#chapters button{padding:11px 0}#chapters img{width:38%;height:38px}
+ h2{font-size:21px}.grid{padding:12px}.index{margin-right:7px}.caption{font-size:17px;letter-spacing:.04em}
+ #desc{font-size:13px}.jump{padding:7px 9px}figcaption .link{font-size:13px}figcaption .rail{gap:5px}
+ .note{font-size:15px}
+}
+@media(max-width:520px){
+ .brand{gap:6px;min-height:60px}.seal{width:27px}h1{font-size:18px;letter-spacing:.065em}
+ .realms{gap:11px;font-size:14px;letter-spacing:.05em}
+ .controls,.switch{gap:10px;font-size:12px}.controls .link{padding-left:10px;letter-spacing:0;gap:5px}.controls svg{width:16px}
+ .bar{min-height:50px}#current{display:none}#now{font-size:14px;letter-spacing:0}
+ #chapters{gap:0 9px}#chapters b{font-size:14px;letter-spacing:.035em}#chapters time{font-size:10px;letter-spacing:.025em}
+ .head h2{font-size:18px}figcaption .group{gap:11px}.grid button{font-size:14px}.caption{font-size:16px}
+}
+@media(max-width:400px){
+ .bar{gap:6px}#wardNow{font-size:13px}#wardScene{font-size:14px}#wardScene .go{font-size:13px}
+ .grid{grid-template-columns:1fr 1fr}.group{gap:9px}.controls svg,#now svg{display:none}
+ .icon{width:32px}#chapters img{width:32%}#chapters button{gap:6px}
+}
+@media(max-width:355px){
+ #wardNow svg{display:none}
+ h1{font-size:16px}.seal,#now::before{display:none}.realms{gap:9px}.controls,.switch{gap:7px}
+ #chapters b{font-size:13px}figcaption .link,.jump{font-size:12px}.caption{font-size:14px}
+}
+.realms .cycle{display:inline-flex;align-items:center;gap:8px;padding:0 13px;line-height:34px;color:var(--gold);border:1px solid #d1b38280;border-radius:3px;font:14px/34px var(--song);white-space:nowrap}
+.realms .cycle::before{content:"";border:5px solid transparent;border-right:0;border-left:8px solid currentColor}
+.realms .cycle:is(:hover,:focus-visible){background:var(--gold);color:var(--ink)}
+@media(max-width:1290px){.brand .latin{display:none}}
+@media(max-width:930px){.realms{gap:12px}.realms .cycle{padding:0 9px}.frame{column-gap:15px}.controls{gap:14px}}
+@media(max-width:860px) and (min-width:681px){.realms .cycle{display:none}}
+@media(max-width:680px){
+ .frame{column-gap:9px}.brand{grid-column:1/-1;justify-content:center;min-height:49px}
+ .realms{grid-column:1/-1;justify-self:stretch;justify-content:space-between;border-top:1px solid var(--line);padding:5px 0}
+ .cinema{grid-row:3}#notice{grid-row:4}.controls,.bar{grid-row:5}#chapters{grid-row:6}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="frame">
+  <header>
+    <div class="brand">
+      <svg class="seal" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" stroke-width="1.1"/>
+        <circle cx="28.5" cy="16" r="5.5" fill="#dd7642" stroke="none"/>
+        <path d="M5 28q11-10 20-2t18 0M8 33q9-8 18-2t15 0M12 37q7-6 14-2t11 1M9 23l8-7 5 5M4 27h4m28-5h7M10 13h11m-8-3h5"/>
+        <path d="M24 4v2M4 24h2m36 0h2M24 42v2"/>
+      </svg>
+      <h1>人间·二十四节气</h1>
+      <span class="latin" lang="en">RENJIAN　/　THE TWENTY-FOUR SOLAR TERMS</span>
+    </div>
+    <nav class="realms" aria-label="三界放映">
+      <a href="../TIANGONG/index.html" title="观看《天宫·三十三天》">天宫</a>
+      <span aria-current="page">人间</span>
+      <a href="../DIFU/index.html" title="观看《地府·十八层》">地府</a>
+      <a class="cycle" href="#cycle" aria-haspopup="dialog" title="地府、人间、天宫连续放映">三界连映</a>
+    </nav>
+    <div class="controls">
+      <div class="switch" role="group" aria-label="影片清晰度">
+        <button aria-pressed="true" data-mode="HD" title="高清 1920 × 1080">1080p</button>
+        <button aria-pressed="false" data-mode="4K" title="超高清 3840 × 2160">4K</button>
+      </div>
+      <button class="link" id="catalog" aria-haspopup="dialog"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 2h7v7H2zM13 2h7v7h-7zM2 13h7v7H2zM13 13h7v7h-7z"/></svg>逐镜图录</button>
+    </div>
+  </header>
+  <div class="cinema opening" id="cinema">
+    <video id="film" playsinline preload="metadata" poster="art/16.png" src="output/RENJIAN_HD.mp4" aria-label="人间·二十四节气 正片"></video>
+    <button id="start" aria-label="播放影片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1L23 12 4 23Z"/></svg></button>
+  </div>
+  <p id="notice" role="alert" hidden></p>
+  <div class="rail bar">
+    <button id="now" class="link" aria-haspopup="dialog" title="查看当前镜头原画"><span class="latin" id="current"></span><span id="name"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button>
+    <a id="wardNow" class="link" href="registry/index.html"><svg viewBox="0 0 20 24" aria-hidden="true"><rect x="4" y="2" width="14" height="19" rx="1"/><path d="M1 5v18h13M11 6q0 5 4.5 5-4.5 0-4.5 5 0-5-4.5-5Q11 11 11 6Z"/></svg><span><span class="wardFull" id="wardWho">全部</span>神卡 ↗</span></a>
+    <div class="group"><span class="keys">空格 播放或暂停　 ·　 ← → 逐镜　 ·　 F 全屏</span><time id="elapsed">00:00 / 01:30</time></div>
+  </div>
+  <nav aria-label="分章放映" id="chapters"></nav>
+  <a href="registry/index.html" class="rollBand" aria-label="翻阅人间守岁录，查看二十四张节气神卡">
+    <span class="rollName">人间守岁录<small>二十四节气　廿四位神</small></span>
+    <span class="rollFaces" id="rollFaces" aria-hidden="true"></span>
+    <span class="rollOpen">全部神卡<svg viewBox="0 0 30 18" aria-hidden="true"><path d="M1 9h27l-8-7m8 7-8 7"/></svg></span>
+  </a>
+  <article>
+    <div><h2>一粒谷，要走多远？</h2><span class="latin">01′30″　/　24 FPS　/　STEREO</span>
+      <button class="link" id="cycleStart" aria-haspopup="dialog" title="地府、人间、天宫依次播放，沿用所选清晰度">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 12 8-12 8ZM20 4v16"/></svg>三界连映<time>04:30</time>
+      </button>
+    </div>
+    <div class="note">
+      <p>《地府》里那滴雨，落到人间，正赶上春耕。</p>
+      <p>一粒谷子落进泥里。人弯着腰把秧苗一行行插好，等到秋风吹过，轮到稻穗弯下了腰。</p>
+      <p>年夜饭上了桌。头一碗饭盛给祖先，碗边燃起一炷香。《天宫》的故事就从这里开始。</p>
+    </div>
+  </article>
+  <footer class="rail">
+    <div class="group"><a href="art/prompts.md">原画提示词</a><a href="audio/score.wav">影片配乐</a><a href="README.md">项目说明</a></div>
+    <div class="group"><a download href="output/RENJIAN_HD.mp4">下载 1080p</a><a download href="output/RENJIAN_4K.mp4">下载 4K</a></div>
+  </footer>
+</main>
+<dialog id="cycle" aria-labelledby="cycleTitle">
+  <div class="head rail">
+    <div class="group"><h2 id="cycleTitle">三界连映</h2><time id="running">00:00 / 04:30</time></div>
+    <button id="cycleClose" class="icon" aria-label="退出连映" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <video id="trilogy" playsinline controls preload="none" aria-label="三界连映"></video>
+  <nav aria-label="按影片选播">
+    <button data-film="DIFU" data-start="0"><span>地府<small> · 十八层</small></span><time>00:00</time></button>
+    <button data-film="RENJIAN" data-start="84"><span>人间<small> · 二十四节气</small></span><time>01:24</time></button>
+    <button data-film="TIANGONG" data-start="174"><span>天宫<small> · 三十三天</small></span><time>02:54</time></button>
+  </nav>
+  <p id="cycleError" role="alert" hidden></p>
+</dialog>
+<dialog id="book" aria-labelledby="heading">
+  <div class="head rail">
+    <div class="group"><h2 id="heading">逐镜图录</h2><span class="latin" id="folio"></span></div>
+    <button id="close" class="icon" aria-label="关闭图录" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="book">
+    <figure>
+      <a class="image" id="large" target="_blank" rel="noopener" title="在新窗口查看原画"><img id="plate" alt=""></a>
+      <figcaption>
+        <div class="rail">
+          <span class="caption" id="caption" aria-live="polite"></span>
+          <div class="group">
+            <button id="prev" class="icon" aria-label="上一镜"><svg viewBox="0 0 24 24"><path d="M21 12H3l7-7m-7 7 7 7"/></svg></button>
+            <button id="next" class="icon" aria-label="下一镜"><svg viewBox="0 0 24 24"><path d="M3 12h18l-7-7m7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <p id="desc"></p>
+        <a href="registry/index.html" id="wardScene">
+          <img id="wardFace" alt="" hidden><span id="wardTitle">人间守岁录</span>
+          <small id="wardRelic"></small><span class="go" id="wardGo">全部神卡 ↗</span>
+        </a>
+        <div class="rail">
+          <div class="group"><a class="link" href="art/01.png" target="_blank" rel="noopener" id="raw">原画 ↗</a><a class="link" href="UHD/01.png" target="_blank" rel="noopener" id="uhd">无字 4K ↗</a></div>
+          <button class="jump" id="jump">从此镜播放</button>
+        </div>
+      </figcaption>
+    </figure>
+    <nav aria-label="镜头目录" class="grid" id="grid"></nav>
+  </div>
+</dialog>
+<script src="src/cut.js"></script>
+<script src="registry/roll.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const film=$("film"), book=$("book"), pad=n=>String(n).padStart(2,"0");
+const pages=document.documentElement.hasAttribute("data-pages");
+const clock=s=>pad(Math.floor(s/60))+":"+pad(Math.floor(s%60));
+const stamp=s=>clock(s)+(s%1?String(s%1).slice(1):"");
+const legend=i=>[cut[i].gate,cut[i].scene].filter(Boolean).join(" · ");
+// The prologue occupies cut[0]. The solar terms then run from cut[1] to cut[24].
+const guardians=new Map(typeof residents==="undefined"?[]:residents.map(r=>[r.n,r]));
+const registryLink=r=>"registry/index.html"+(r?"#"+r.id:"");
+const portrait=r=>"registry/thumbs/"+r.id+".jpg";
+if(!guardians.size){
+  $("wardNow").hidden=$("wardScene").hidden=$("rollFaces").parentElement.hidden=true;
+}
+for(const first of [1,7,13,19]){
+  if(!guardians.has(first)||!guardians.has(first+5))continue;
+  const pair=document.createElement("span"),seal=document.createElement("i");
+  pair.className="seasonPair";
+  for(const n of [first,first+5]){
+    const face=new Image();
+    face.src=portrait(guardians.get(n));
+    face.alt="";
+    pair.append(face);
+  }
+  seal.textContent=guardians.get(first).season;
+  pair.append(seal);
+  $("rollFaces").append(pair);
+}
+// Chapter start indices count from zero. Poster numbers match the artwork files.
+const chapters=[
+  [0,"序曲",1,"序 · 掌心"],[1,"春耕",2,"春 · 立春至谷雨"],
+  [7,"夏耘",10,"夏 · 立夏至大暑"],[13,"秋收",16,"秋 · 立秋至霜降"],
+  [19,"冬藏",22,"冬 · 立冬至大寒"],[25,"团圆",26,"尾声 · 团圆"]
+];
+const notes=[
+  "雨落在掌心，和一粒谷子碰了个面。",
+  "犁尖翻开第一道泥，去年埋在地里的草根又见了天光。",
+  "屋檐把一场雨，分成了千百滴。",
+  "春雷从远山滚过。泥底下，蛰了一冬的小东西翻了个身。",
+  "风筝往高处去，地上的人又松了一截线。",
+  "新草没过旧坟。来扫墓的人，把这一年的事慢慢讲给故人听。",
+  "把留了一冬的谷种浸进水里，等它醒来。",
+  "谷壳裂开一道缝，一点绿芽探了出来。",
+  "水往低处流。水车一转，河水就上了高田。",
+  "插秧的人一步步往后退，身前留下一行行新绿。",
+  "一年里最长的白昼，匀出一晌给树下乘凉的人。",
+  "天一黑，田埂上亮起几盏会飞的小灯。",
+  "暑气闷了几日，一场急雨才把它赶走。",
+  "稻子也开花。小小的一朵，得凑近了才看得清。",
+  "谷粒一天天饱满，穗尖也一天天低下去。",
+  "一头挑着金黄，一头挑着夕阳。回家的路走得比来时慢。",
+  "镰刀贴着稻秆划过去，沙沙声从田头响到田尾。",
+  "趁着日头好，把谷子薄薄摊开，再翻晒一遍。",
+  "借一阵风吹走空壳，留下沉甸甸的谷子。",
+  "仓门一合，满田的秋色就藏进了屋里。",
+  "雪落得轻。等人听见，瓦上已经白了一层。",
+  "舟头朝着家的方向。岸边的灯火，渐渐分得出哪一盏是哪一家。",
+  "这一盏，留给赶夜路的人。",
+  "米舀出来，往常几勺就够了。今天再添一勺。",
+  "甑盖一揭，满屋子都是新米的香气。",
+  "碗筷齐了，等的人也回来了。开饭吧。",
+  "盛出一碗饭，点起一炷香。热气和青烟一起往上走。",
+  "人间过了一年。天上，一炷香还没燃尽。"
+];
+const chapterButtons=[],tiles=[];
+let current=-1,selected=0,resume=false,queued=null,mode="HD",generation=0;
+function display(t){
+  $("elapsed").textContent=clock(t)+" / "+clock(runtime);
+  let at=0;
+  while(at+1<cut.length&&cut[at+1].start<=t+.0001)at++;
+  if(at===current)return;
+  current=at;
+  $("current").textContent=pad(at+1)+" / "+cut.length;
+  $("name").textContent=legend(at);
+  const guardian=guardians.get(at);
+  $("wardNow").href=registryLink(guardian);
+  $("wardWho").textContent=guardian?guardian.name+" · ":"全部";
+  $("wardNow").title=guardian?"查看"+guardian.term+"神卡 · "+guardian.name:"查看全部节气神卡";
+  $("wardNow").setAttribute("aria-label",$("wardNow").title);
+  chapterButtons.forEach((b,j)=>{
+    if(at>=chapters[j][0]&&at<(chapters[j+1]?.[0]??cut.length))b.setAttribute("aria-current","step");
+    else b.removeAttribute("aria-current");
+  });
+}
+function playbackError(){
+  $("start").hidden=false;
+  $("notice").textContent=pages?"影片暂时未能载入，请检查网络，或选择 1080p 重试。":"无法播放 output/RENJIAN_"+mode+".mp4。请检查影片文件，或切换清晰度。";
+  $("notice").hidden=false;
+}
+function play(){
+  const token=generation;
+  if(film.error)film.load();
+  film.play().catch(e=>{
+    if(token!==generation||e.name==="AbortError")return;
+    if(e.name==="NotAllowedError")$("start").hidden=false;
+    else playbackError();
+  });
+}
+function liftCurtain(){
+  $("cinema").classList.remove("opening");
+  film.controls=true;
+  $("start").hidden=true;
+}
+function jump(i,playNow=true,offset=0){
+  liftCurtain();
+  const t=cut[Math.max(0,Math.min(i,cut.length-1))].start+offset;
+  if(film.readyState>=1&&!film.error){queued=null;film.currentTime=t}
+  else queued=t;
+  display(t);
+  if(playNow)play();else film.pause();
+}
+const quality=[...document.querySelectorAll("[data-mode]")];
+quality.forEach(b=>b.onclick=()=>{
+  const next=b.dataset.mode;
+  if(next===mode&&!film.error)return;
+  const running=!film.paused&&!film.ended;
+  queued=film.controls?(film.ended?0:queued??film.currentTime):null;
+  mode=next;
+  generation++;
+  $("notice").hidden=true;
+  quality.forEach(q=>q.setAttribute("aria-pressed",String(q.dataset.mode===mode)));
+  film.src="output/RENJIAN_"+mode+".mp4";
+  film.load();
+  if(running)play();
+});
+film.onloadedmetadata=()=>{
+  if(queued!==null){
+    film.currentTime=Math.min(queued,film.duration);
+    queued=null;
+  }
+  display(film.currentTime);
+};
+film.ontimeupdate=film.onseeked=()=>display(queued??film.currentTime);
+film.onplay=()=>{liftCurtain();$("notice").hidden=true};
+film.onended=()=>{$("start").hidden=false};
+film.onerror=playbackError;
+film.onclick=()=>{if(!film.controls)play()};
+$("start").onclick=play;
+chapters.forEach(([i,name,still])=>{
+  const b=document.createElement("button");
+  const image=pages?"thumb/"+pad(still)+".webp":"art/"+pad(still)+".png";
+  b.innerHTML='<img alt="" width="80" height="45" src="'+image+'"><span><b>'+name+'</b><time>'+stamp(cut[i].start)+'</time></span>';
+  b.onclick=()=>jump(i);
+  $("chapters").append(b);
+  chapterButtons.push(b);
+});
+function choose(i){
+  selected=(i+cut.length)%cut.length;
+  const id=pad(selected+1),path="art/"+id+".png";
+  $("folio").textContent=id+" / "+cut.length;
+  $("plate").alt=legend(selected)+" · 电影原画";
+  $("plate").src=pages?"preview/"+id+".webp":path;
+  $("large").href=$("raw").href=path;
+  $("uhd").href="web/stills/"+id+".webp";
+  if(!pages){
+    const still=new Image();
+    still.onload=()=>{if(selected===Number(id)-1)$("uhd").href=still.src};
+    still.src="UHD/"+id+".png";
+  }
+  $("caption").textContent=legend(selected);
+  $("desc").textContent=notes[selected];
+  const guardian=guardians.get(selected);
+  $("wardScene").href=registryLink(guardian);
+  $("wardFace").hidden=!guardian;
+  if(guardian)$("wardFace").src=portrait(guardian);
+  $("wardTitle").textContent=guardian?guardian.name+" · "+guardian.office:"人间守岁录";
+  $("wardRelic").textContent=guardian?"信物　"+guardian.relic:"二十四节气";
+  $("wardGo").textContent=guardian?"查看神卡 ↗":"全部神卡 ↗";
+  $("jump").textContent=stamp(cut[selected].start)+"　从此镜播放";
+  tiles.forEach((b,j)=>{
+    if(j===selected)b.setAttribute("aria-current","true");
+    else b.removeAttribute("aria-current");
+  });
+  if(matchMedia("(max-width:830px)").matches)book.scrollTop=0;
+  else tiles[selected].scrollIntoView({block:"nearest"});
+}
+cut.forEach(({scene,gate},i)=>{
+  const chapter=chapters.find(([start])=>start===i);
+  if(chapter){
+    const h=document.createElement("h3");
+    h.textContent=chapter[3];
+    $("grid").append(h);
+  }
+  const b=document.createElement("button"),index=document.createElement("span");
+  index.className="index";
+  index.textContent=pad(i+1);
+  b.append(index,gate||scene);
+  b.title=legend(i);
+  b.onclick=()=>choose(i);
+  tiles.push(b);
+  $("grid").append(b);
+});
+$("catalog").onclick=$("now").onclick=()=>{
+  resume=!film.paused&&!film.ended;
+  film.pause();
+  book.showModal();
+  choose(current);
+};
+$("prev").onclick=()=>choose(selected-1);
+$("next").onclick=()=>choose(selected+1);
+$("close").onclick=()=>book.close();
+book.onclose=()=>{if(resume)play();resume=false};
+book.onclick=e=>{
+  if(e.target!==book)return;
+  const r=book.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)book.close();
+};
+$("jump").onclick=()=>{
+  resume=false;
+  book.close();
+  jump(selected);
+  film.scrollIntoView({block:"nearest"});
+};
+// The three films keep their own players, cues and lossless local file paths.
+// Only the film selected for the screening is loaded into the second player.
+const cycle=$("cycle"),trilogy=$("trilogy"),titles=[...cycle.querySelectorAll("[data-film]")];
+let reel=0,restore=false;
+function showReel(i){
+  reel=i;
+  titles.forEach((b,j)=>j===i?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));
+  const key=titles[i].dataset.film;
+  const dir=key==="RENJIAN"?"":"../"+key+"/";
+  $("cycleError").hidden=true;
+  $("running").textContent=clock(+titles[i].dataset.start)+" / 04:30";
+  trilogy.setAttribute("aria-label",titles[i].querySelector("span").textContent);
+  trilogy.src=dir+"output/"+key+"_"+mode+".mp4";
+  trilogy.play().catch(err=>{
+    if(err.name==="NotAllowedError"&&cycle.open){
+      $("cycleError").textContent="轻点视频的播放键，开始三界连映。";
+      $("cycleError").hidden=false;
+    }
+  });
+}
+titles.forEach((b,i)=>b.onclick=()=>showReel(i));
+function openCycle(){
+  if(cycle.open)return;
+  if(book.open){resume=false;book.close()}
+  restore=!film.paused&&!film.ended;
+  film.pause();
+  trilogy.volume=film.volume;
+  trilogy.muted=film.muted;
+  cycle.showModal();
+  showReel(0);
+}
+$("cycleStart").onclick=openCycle;
+document.querySelector(".realms .cycle").onclick=e=>{e.preventDefault();openCycle()};
+trilogy.onplaying=()=>{$("cycleError").hidden=true};
+trilogy.ontimeupdate=()=>{
+  $("running").textContent=clock(+titles[reel].dataset.start+trilogy.currentTime)+" / 04:30";
+};
+trilogy.onended=()=>{if(cycle.open&&reel<titles.length-1)showReel(reel+1)};
+trilogy.onerror=()=>{
+  if(!cycle.open||!trilogy.hasAttribute("src"))return;
+  $("cycleError").textContent=pages?"影片暂时未能载入，请重新点选片名，或退出连映切换清晰度。":"无法读取 "+trilogy.getAttribute("src")+"。可点选其他影片。";
+  $("cycleError").hidden=false;
+};
+$("cycleClose").onclick=()=>cycle.close();
+cycle.onclose=()=>{
+  if(location.hash==="#cycle")history.replaceState(null,"",location.pathname+location.search);
+  trilogy.pause();
+  trilogy.removeAttribute("src");
+  trilogy.load();
+  if(restore)play();
+  restore=false;
+};
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.defaultPrevented)return;
+  const direction=e.key==="ArrowLeft"?-1:e.key==="ArrowRight"?1:0;
+  if(cycle.open){
+    if(e.code==="Space"&&e.target===trilogy){
+      e.preventDefault();
+      if(!e.repeat)trilogy.paused?trilogy.play().catch(()=>{}):trilogy.pause();
+    }
+    if(e.key.toLowerCase()==="f"&&!e.repeat){
+      e.preventDefault();
+      if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+      else if(trilogy.requestFullscreen)trilogy.requestFullscreen().catch(()=>{});
+    }
+    return;
+  }
+  if(book.open){
+    if(direction){e.preventDefault();choose(selected+direction)}
+    return;
+  }
+  if(direction){e.preventDefault();jump(current+direction,!film.paused);return}
+  if(e.code==="Space"&&!e.target.closest("a")){
+    e.preventDefault();
+    if(!e.repeat)film.paused?play():film.pause();
+  }
+  if(e.key.toLowerCase()==="f"&&!e.repeat){
+    e.preventDefault();
+    if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+    else if(film.requestFullscreen)film.requestFullscreen().catch(()=>{});
+    else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen();
+  }
+});
+function showLinkedShot(){
+  if(location.hash==="#cycle"){openCycle();return}
+  const match=/^#shot=(\d{1,2})$/.exec(location.hash);
+  if(!match)return;
+  const i=Number(match[1])-1;
+  if(!cut[i]?.gate)return;
+  if(book.open){resume=false;book.close()}
+  if(cycle.open){restore=false;cycle.close()}
+  // Skip the label fade-in, leaving the player paused with its controls visible.
+  jump(i,false,.625);
+  requestAnimationFrame(()=>film.scrollIntoView({block:"nearest"}));
+}
+window.addEventListener("hashchange",showLinkedShot);
+display(0);
+showLinkedShot();
+if(film.error)playbackError();
+</script>
+</body>
+</html>

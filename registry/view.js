@@ -21,7 +21,8 @@
  const covers=residents.map((r,i)=>{
    const tile=document.createElement("a");
    tile.href="#"+r.id;tile.className="cover";tile.setAttribute("aria-label",caption(r));
-   tile.innerHTML='<img width="1024" height="1536" alt="" decoding="async" src="'+file(r)+'"><span><small>'+r.term+'</small><b>'+r.name+'</b></span>';
+   const cover=local?file(r):"thumbs/"+r.id+".jpg";
+   tile.innerHTML='<img width="1024" height="1536" alt="" loading="lazy" decoding="async" src="'+cover+'"><span><small>'+r.term+'</small><b>'+r.name+'</b></span>';
    shelf.append(tile);
    const dot=document.createElement("button");
    dot.title=caption(r);dot.setAttribute("aria-label",dot.title);

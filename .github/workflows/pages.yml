@@ -1,0 +1,59 @@
+name: Publish RENJIAN
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'src/cut.js'
+      - 'registry/**'
+      - 'art/*.png'
+      - 'audio/score.wav'
+      - 'web/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install FFmpeg if needed
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - uses: actions/cache@v4
+        id: streams
+        with:
+          path: _site/output
+          key: renjian-${{ hashFiles('web/build.py') }}
+      - name: Prepare both resolutions from the verified release
+        if: steps.streams.outputs.cache-hit != 'true'
+        run: python3 -c 'from web.build import streams; streams()'
+      - name: Assemble the film, cards and gallery
+        run: python3 -c 'from web.build import assets, validate; assets(); validate()'
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish

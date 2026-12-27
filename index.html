@@ -94,6 +94,9 @@ article .latin{display:block;margin-top:9px}
 #cycle{width:min(96vw,1580px);background:#100e0a}
 #cycle video{aspect-ratio:16/9;background:#000;max-height:calc(94svh - 150px)}
 #cycle video:fullscreen{max-height:none}
+.screening{position:relative}
+#rollFilm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #ffe6b6aa;border-radius:30px;color:var(--rice);background:#181209d9;padding:13px 22px;font:16px var(--song);letter-spacing:.1em;white-space:nowrap;box-shadow:0 4px 30px #0005}
+#rollFilm:hover{background:#3d2c16}
 #cycle nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 3%;gap:3%}
 #cycle nav button{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 0;font:16px/1.5 var(--song);color:#c6bba8;border-top:2px solid transparent}
 #cycle nav button:is([aria-current],:hover){color:var(--gold);border-color:var(--gold)}
@@ -191,11 +194,15 @@ figcaption{padding:13px 0 0}
 .realms .cycle:is(:hover,:focus-visible){background:var(--gold);color:var(--ink)}
 @media(max-width:1290px){.brand .latin{display:none}}
 @media(max-width:930px){.realms{gap:12px}.realms .cycle{padding:0 9px}.frame{column-gap:15px}.controls{gap:14px}}
-@media(max-width:860px) and (min-width:681px){.realms .cycle{display:none}}
+@media(max-width:860px) and (min-width:681px){
+ .controls{grid-column:2/4;grid-row:1;justify-self:end}
+ .realms{grid-column:1/-1;grid-row:2;justify-content:center;gap:28px;border-top:1px solid var(--line);padding:4px 0}
+}
 @media(max-width:680px){
  .frame{column-gap:9px}.brand{grid-column:1/-1;justify-content:center;min-height:49px}
  .realms{grid-column:1/-1;justify-self:stretch;justify-content:space-between;border-top:1px solid var(--line);padding:5px 0}
  .cinema{grid-row:3}#notice{grid-row:4}.controls,.bar{grid-row:5}#chapters{grid-row:6}
+ .rollBand{grid-row:7}article{grid-row:8}footer.rail{grid-row:9}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -265,7 +272,10 @@ figcaption{padding:13px 0 0}
     <div class="group"><h2 id="cycleTitle">三界连映</h2><time id="running">00:00 / 04:30</time></div>
     <button id="cycleClose" class="icon" aria-label="退出连映" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
   </div>
-  <video id="trilogy" playsinline controls preload="none" aria-label="三界连映"></video>
+  <div class="screening">
+    <video id="trilogy" playsinline controls preload="none" aria-label="三界连映"></video>
+    <button id="rollFilm" hidden>▶　开始连映</button>
+  </div>
   <nav aria-label="按影片选播">
     <button data-film="DIFU" data-start="0"><span>地府<small> · 十八层</small></span><time>00:00</time></button>
     <button data-film="RENJIAN" data-start="84"><span>人间<small> · 二十四节气</small></span><time>01:24</time></button>
@@ -529,13 +539,14 @@ function showReel(i){
   const key=titles[i].dataset.film;
   const dir=key==="RENJIAN"?"":"../"+key+"/";
   $("cycleError").hidden=true;
+  $("rollFilm").hidden=true;
   $("running").textContent=clock(+titles[i].dataset.start)+" / 04:30";
   trilogy.setAttribute("aria-label",titles[i].querySelector("span").textContent);
   trilogy.src=dir+"output/"+key+"_"+mode+".mp4";
   trilogy.play().catch(err=>{
-    if(err.name==="NotAllowedError"&&cycle.open){
-      $("cycleError").textContent="轻点视频的播放键，开始三界连映。";
-      $("cycleError").hidden=false;
+    if(err.name==="NotAllowedError"&&cycle.open&&reel===i){
+      trilogy.poster=key==="DIFU"?dir+"art/04.png":key==="TIANGONG"?dir+(pages?"preview/31.webp":"art/31.png"):film.poster;
+      $("rollFilm").hidden=false;
     }
   });
 }
@@ -552,21 +563,24 @@ function openCycle(){
 }
 $("cycleStart").onclick=openCycle;
 document.querySelector(".realms .cycle").onclick=e=>{e.preventDefault();openCycle()};
-trilogy.onplaying=()=>{$("cycleError").hidden=true};
+$("rollFilm").onclick=()=>trilogy.play().catch(()=>showReel(reel));
+trilogy.onplaying=()=>{$("cycleError").hidden=true;$("rollFilm").hidden=true;trilogy.removeAttribute("poster")};
 trilogy.ontimeupdate=()=>{
   $("running").textContent=clock(+titles[reel].dataset.start+trilogy.currentTime)+" / 04:30";
 };
 trilogy.onended=()=>{if(cycle.open&&reel<titles.length-1)showReel(reel+1)};
 trilogy.onerror=()=>{
   if(!cycle.open||!trilogy.hasAttribute("src"))return;
+  $("rollFilm").hidden=true;
   $("cycleError").textContent=pages?"影片暂时未能载入，请重新点选片名，或退出连映切换清晰度。":"无法读取 "+trilogy.getAttribute("src")+"。可点选其他影片。";
   $("cycleError").hidden=false;
 };
 $("cycleClose").onclick=()=>cycle.close();
 cycle.onclose=()=>{
-  if(location.hash==="#cycle")history.replaceState(null,"",location.pathname+location.search);
+  if(location.hash==="#cycle")history.replaceState(null,"",location.href.split("#")[0]);
   trilogy.pause();
   trilogy.removeAttribute("src");
+  trilogy.removeAttribute("poster");
   trilogy.load();
   if(restore)play();
   restore=false;

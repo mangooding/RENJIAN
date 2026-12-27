@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>人间守岁录 · 二十四节气神卡</title>
+<link rel="stylesheet" href="registry.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14m-5-5 5 5 5-5M3 15v6h18v-6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M3 15v6h6"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header>
+ <a href="../index.html"><svg class="prev"><use href="#arrow"/></svg>回放映厅</a>
+ <span>人 间　·　二 十 四 节 气</span>
+ <a href="registry.jpg" target="_blank" rel="noopener"><svg><use href="#expand"/></svg>四季总图</a>
+</header>
+<main>
+ <div class="mast"><i></i><h1>人间守岁录</h1><span class="stamp">四<br>时</span><i></i></div>
+ <div class="toolbar">
+  <nav aria-label="按季节筛选" id="seasons"></nav>
+  <label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" aria-label="搜索神名、节气、信物" placeholder="搜神名、节气、信物" autocomplete="off"></label>
+ </div>
+ <div id="shelf" aria-label="二十四张神卡"></div>
+ <div id="none" hidden>这一季没有找到相应神卡。<button id="reset">查看全部</button></div>
+ <noscript>请开启 JavaScript，或查看<a href="registry.jpg">四季总图</a>。</noscript>
+</main>
+<footer><span>人物取意于神话与民俗，节气配神、职司与故事为本片创作。</span><output id="count" aria-live="polite"></output></footer>
+</div>
+<dialog id="reader" aria-labelledby="god">
+ <div class="top"><button id="dismiss"><svg class="prev"><use href="#arrow"/></svg>全部神卡</button><span id="pos"></span><button id="close" aria-label="关闭神卡"><svg><use href="#x"/></svg></button></div>
+ <div class="paper">
+  <button id="mount" aria-label="放大神卡"><img id="pic" alt=""><svg><use href="#expand"/></svg></button>
+  <section>
+   <div class="term"><span id="time"></span><i></i><a id="jump" href="../index.html">回看此镜 <span>↗</span></a></div>
+   <div class="name"><h2 id="god"></h2><span class="stamp" id="duty"></span></div>
+   <blockquote id="line"></blockquote>
+   <p id="story"></p>
+   <div class="token"><span id="icon"></span><div><small>信 物</small><b id="relic"></b></div><span id="scene"></span></div>
+   <div class="controls"><button id="swap" aria-pressed="false">看无字原画</button><a id="save" target="_blank" rel="noopener">打开卡图 ↗</a></div>
+  </section>
+ </div>
+ <nav class="turn" aria-label="翻阅神卡"><button data-step="-1"><svg class="prev"><use href="#arrow"/></svg><span id="before"></span></button><div id="dial"></div><button data-step="1"><span id="after"></span><svg><use href="#arrow"/></svg></button></nav>
+</dialog>
+<dialog id="zoom" aria-label="放大查看">
+ <div class="top"><button id="change">看无字原画</button><a id="full" target="_blank" rel="noopener">打开卡图 ↗</a><button id="collapse" aria-label="关闭大图"><svg><use href="#x"/></svg></button></div>
+ <img id="big" alt="">
+</dialog>
+<script src="../src/cut.js"></script><script src="roll.js"></script><script src="marks.js"></script><script src="view.js"></script>
+</body></html>
